@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student App</title>
+</head>
+<body>
+  <h2>Student Backend Test</h2>
+  <button onclick="loadStudents()">Get Students</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function loadStudents() {
+      fetch("/students")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("output").innerText =
+            JSON.stringify(data, null, 2);
+        });
+    }
+  </script>
+</body>
+</html>
